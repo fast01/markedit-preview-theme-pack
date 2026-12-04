@@ -1,18 +1,32 @@
 # MarkEdit Preview Theme Pack
 
-一个跨 MarkEdit **预览模式**与 **Markdown 源码模式**的插件，内置五套可切换预览主题：ITS、Maple Light、Maple Dark、Obsidianite、Obsidianite Brackets，并支持把当前主题导出为独立 HTML（可再用浏览器打印成 PDF）。
+[English](README-en.md) | 简体中文
 
-切换位置：**扩展功能 > Preview Theme**（当前主题会打勾，点击立即生效）。
+一个跨 MarkEdit **预览模式**与 **Markdown 源码模式**的插件：在 MarkEdit-preview 之上叠加可切换的预览主题，并补齐折叠、主题化导出、表头吸顶等能力。
 
-折叠控制：**扩展功能 > 折叠层级**，包含「全部折叠 / 全部打开 / 折叠到 H1–H6」，预览和源码模式都可用。预览中标题左侧三角默认隐藏，hover 标题行时显示，点击即可折叠；源码模式使用 MarkEdit 自带的折叠三角，菜单勾选状态会跟随手动折叠变化。安装脚本也把它注册为可拖入工具栏的菜单按钮。从源码切换到预览时，插件会按当前光标/可视行尽量停留在对应位置，而不是跳回文档开头。
+## 功能增强
 
-导出：**扩展功能 > Preview Theme > 导出当前主题 HTML…**，会保存一个内嵌当前主题 CSS 的单文件 HTML。用浏览器打开后 `Cmd+P` → 存储为 PDF，就能得到和预览一致的 PDF；MarkEdit 自带的 PDF 导出不会读取预览主题。
+- **主题切换与退出**：菜单 **扩展功能 > Preview Theme**，当前主题打勾，点击立即生效。第一项 **默认（不套用）** 让主题包完全退出样式——插件摘掉自己写在预览上的全部属性，预览回到 MarkEdit-preview 的 GitHub base 和你另外安装的主题；折叠层级、列表折叠、表头吸顶在该模式下照常工作。
 
-长表格滚动时**表头默认吸顶**（`settings.json` 里 `stickyTableHeader` 可关）。这是行为而非配色，规则用 GitHub 自己的变量，所以在下面的「不套用」档位和别人安装的主题下同样生效。表头会贴着预览区顶部停住（插件按运行时量到的面板 `padding-top` 反向偏移，绕开 WebKit 把 sticky 停在内容框上的行为），分隔线只画一条。代价：宽表格不再有内部横向滚动条，而是页面横向滚动。
+- **折叠控制**：菜单 **扩展功能 > 折叠层级**，包含「全部折叠 / 全部打开 / 折叠到 H1–H6」，预览和源码模式都可用。预览中标题左侧三角默认隐藏，hover 标题行时显示，点击即可折叠；源码模式使用 MarkEdit 自带的折叠三角，菜单勾选状态会跟随手动折叠变化。安装脚本也把它注册为可拖入工具栏的菜单按钮。从源码切换到预览时，插件会按当前光标/可视行尽量停留在对应位置，而不是跳回文档开头。
 
-菜单第一项 **默认（不套用）** 让主题包完全退出样式：选中后插件会摘掉自己写在预览上的全部属性，预览回到 MarkEdit-preview 的 GitHub base 和你另外安装的主题；折叠层级、列表折叠、表头吸顶这些功能在该模式下照常工作。
+- **主题化 HTML / PDF 导出**：菜单 **扩展功能 > Preview Theme > 导出当前主题 HTML…**，保存一个内嵌当前主题 CSS 的单文件 HTML。用浏览器打开后 `Cmd+P` → 存储为 PDF，就能得到和预览一致的 PDF；MarkEdit 自带的 PDF 导出不会读取预览主题。详见后面的「导出主题 HTML / PDF」一节。
 
-配色跟随主题明暗：代码块语法高亮和 mermaid 图表的颜色由每套主题声明的 `tone`（`light` / `dark` / `auto`）自动选取调色板，不再逐个主题手工修补；ITS 用 `auto` 跟随系统深浅色。mermaid 只重写深色主题的图表配色，浅色主题保留 mermaid 自己的颜色（淡紫 actor + 黄便签，`classDef` 彩色节点也不受影响）。导出的 HTML 会冻结导出时看到的明暗，换一台深浅色相反的电脑打开也不会串色。
+- **表头吸顶**：长表格滚动时表头默认吸顶（`settings.json` 里 `stickyTableHeader` 可关）。这是行为而非配色，规则用 GitHub 自己的变量，所以在「不套用」档位和别人安装的主题下同样生效。表头贴着预览区顶部停住（插件按运行时量到的面板 `padding-top` 反向偏移，绕开 WebKit 把 sticky 停在内容框上的行为），分隔线只画一条。代价：宽表格不再有内部横向滚动条，而是页面横向滚动。
+
+- **配色跟随明暗**：代码块语法高亮和 mermaid 图表的颜色由每套主题声明的 `tone`（`light` / `dark` / `auto`）自动选取调色板，不再逐个主题手工修补；ITS 用 `auto` 跟随系统深浅色。mermaid 只重写深色主题的图表配色，浅色主题保留 mermaid 自己的颜色（淡紫 actor + 黄便签，`classDef` 彩色节点也不受影响）。导出的 HTML 会冻结导出时看到的明暗，换一台深浅色相反的电脑打开也不会串色。
+
+## 预览主题
+
+| 主题 | 明暗 | 特点 |
+| --- | --- | --- |
+| Obsidianite | `dark` | 深色霓虹风：7px 实心圆点、14px 任务框，均落在导轨中心线上 |
+| Obsidianite Brackets | `dark` | Obsidianite 的括号变体：竖线换成右侧 teal 括号，层级标记逐级变小 |
+| ITS | `auto`（跟随系统） | 经典 ITS 样式，标题带装饰线；勾选 `autoFold` 时 H3 及以下自动折叠 |
+| Maple Light | `light` | Maple 列表体系，灰色主轨常显，hover 行出现绿色 active 分支 |
+| Maple Dark | `dark` | Maple Light 的深色版，导轨、空心圆点、任务框沿用同一套几何规则 |
+
+五套主题的整页截图与说明见后面的「五套预览」一节；可实时切换的交互样张见 [pages/obsidian-themes.html](pages/obsidian-themes.html)。
 
 ## 安装 / 重建
 
@@ -69,6 +83,18 @@ cd markedit-preview-theme-pack   # 或你的本地目录名
 
 以下截图都来自同一个交互样张，点击图片可以查看原图。样张本身支持顶部实时切换主题：[pages/obsidian-themes.html](pages/obsidian-themes.html)。
 
+### Obsidianite
+
+深色霓虹风格：7px 实心圆点、14px 任务框，圆点和方框都落在导轨中心线上。
+
+[<img src="previews/presets/theme-obsidianite.png" width="680" alt="Obsidianite 预览">](previews/presets/theme-obsidianite.png)
+
+### Obsidianite Brackets
+
+Obsidianite 的括号变体：竖线换成右侧 teal 括号，包住本级和所有子级；层级标记逐级变小。
+
+[<img src="previews/presets/theme-obsidianite-bracket.png" width="680" alt="Obsidianite Brackets 预览">](previews/presets/theme-obsidianite-bracket.png)
+
 ### ITS
 
 经典 ITS 预览样式，标题带装饰线；勾选 `autoFold` 时 H3 及以下会自动折叠。
@@ -86,18 +112,6 @@ Maple 的列表体系，浅色；灰色主轨始终显示，hover 行出现绿�
 Maple Light 的深色版本，列表导轨、空心圆点和任务框沿用同一套几何规则。
 
 [<img src="previews/presets/theme-maple-dark.png" width="680" alt="Maple Dark 预览">](previews/presets/theme-maple-dark.png)
-
-### Obsidianite
-
-深色霓虹风格：7px 实心圆点、14px 任务框，圆点和方框都落在导轨中心线上。
-
-[<img src="previews/presets/theme-obsidianite.png" width="680" alt="Obsidianite 预览">](previews/presets/theme-obsidianite.png)
-
-### Obsidianite Brackets
-
-Obsidianite 的括号变体：竖线换成右侧 teal 括号，包住本级和所有子级；层级标记逐级变小。
-
-[<img src="previews/presets/theme-obsidianite-bracket.png" width="680" alt="Obsidianite Brackets 预览">](previews/presets/theme-obsidianite-bracket.png)
 
 ## 目录
 
